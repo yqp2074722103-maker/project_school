@@ -1,0 +1,65 @@
+<html>
+	<script>
+	var array1 =[2,5,6]; 
+	var array2 =[4,3,1]; 
+	array1.pop();
+	array1.push(7,6);
+	array2.push(8);
+
+	var sum1 = 0;
+	var sum2 = 0;
+	
+	for(var i =0; i<array1.length;i++){
+		sum1 = sum1+array1[i];
+	}
+	for(var i =0; i<array2.length;i++){
+		sum2 = sum2+array2[i];
+	}
+	
+	console.log(sum1+sum2);
+	
+	for(var i =0;i<array1.length;i++){
+		if(i>=1){
+			alert(array1[i]*2);
+		}
+	}
+	for(var i =0;i<array2.length;i++){
+		if(array2[i]<3){
+			alert(array2[i]);
+			break;
+		}
+	}
+	
+	var max = array1[0];
+	for(var i=0;i<array1.length;i++){
+		if(max<array1[i]){
+			max = array1[i];
+		}
+	}
+	alert(max);
+	
+	var min =array1[0];
+	for(var i =0;i<array1.length;i++){
+		for(var j =0;j<array2.length;j++){
+			if(min>array1[i]){
+				min =array1[i];
+			}
+			if(min>array2[j]){
+				min = array2[j]
+			}
+		}
+	}
+	alert(min);
+
+	
+	var array3 = [];
+	for(var i = 0;i<array1.length;i++){
+		array3.push(array1[i]);	
+	}
+	for(var i = 0;i<array2.length;i++){
+		array3.push(array2[i]);	
+	}
+	alert(array3);
+
+	</script>
+</html>

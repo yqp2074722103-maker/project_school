@@ -1,0 +1,35 @@
+<html>
+<head>
+   <script>
+function aaa(){
+	var name = document.getElementById("name");
+	var ccc  = document.createAttribute("ccc");
+	ccc.value = "555888";
+	name.setAttributeNode(ccc);
+     name.setAttribute("ddd",666777);
+	name.setAttribute("style","color:red;");
+	name.setAttribute("www","3333");
+
+	
+	document.getElementById('aaa').innerHTML="<td>小红</td>"
+	
+	/*var trNode = document.getElementById("aaa");
+	var tdNode = document.createElement("td");
+	var txNode = document.createTextNode("小明");
+	tdNode.appendChild(txNode);
+	trNode.appendChild(tdNode); */
+
+
+}
+  </script>
+</head> 
+ 
+<body onload="aaa();">
+<form action="http://www.baidu.com" method="get">
+姓名:<input type="text" id="name" name="name"  value="99999"; bbb="2555" ><br/>
+<table>
+	<tr id="aaa"></tr>
+</table>
+</from>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" value="  678" id="username" onchange="f3()"><br/>
+	指令入力框:<input type="text" id="commandinput"><br/>
+	指令下拉框:<select id="commandSelect" onchange="f1()">
+		<option value="1">指令1</option>
+		<option value="2">指令2</option>
+		<option value="3">指令3</option>
+		<option value="4">指令4</option>
+		<option value="5">指令5</option>
+		<option value="6">指令6</option>
+		<option value="7" >-</option>
+	</select><br/>
+	全选/反选<input type="checkbox" id="selectAll" onchange="f2()"><br/>
+	爱好1:<input type="checkbox" name="hobby"/>
+	爱好2:<input type="checkbox" name="hobby"/>
+	爱好3:<input type="checkbox" name="hobby"/>
+	爱好4:<input type="checkbox" name="hobby"/><br/>
+	<input type="submit" value="注册" id="reg" />
+	</form>
+	<script>
+		document.getElementById("commandSelect").value="7";
+		//document.getElementById("commandSelect").value=7;
+		function f1(){
+			var select = document.getElementById("commandSelect");
+			var username =  document.getElementById("username");
+			if(select.value=="1"){
+				document.forms[0].action="use002.action";
+				document.forms[0].method="post";
+			}
+			if(select.value=="2"){
+				username.value=username.value.trim();
+			}
+			if(select.value=="3"){
+				document.getElementById("reg").value="登录";
+			}
+			if(select.value=="4"){
+				document.getElementById("reg").click();
+			}
+			if(select.value=="5"){
+				username.disabled=true;
+			}
+			if(select.value=="6"){
+				window.location.reload();
+			}
+		}
+		function f2(){
+			var hobby = document.getElementsByName("hobby");
+			var selectAll = document.getElementById("selectAll");
+			for(var i = 0; i<hobby.length;i++){
+				if(selectAll.checked==true){
+					hobby[i].checked=true;
+				}else{
+					hobby[i].checked=false;
+				}			
+			}	
+		}
+		function f3(){
+			var username = document.getElementById("username").value.trim();	
+			var commandSelect = document.getElementById("commandSelect");
+			for(var i = 0;i<commandSelect.options.length;i++){
+				if(username != "-" && username==commandSelect.options[i].innerHTML){
+					//commandSelect.options[i].value=i+1;
+					commandSelect.value=commandSelect.options[i].value;
+				}
+			}
+			
+		}
+	</script>
+</html>
+

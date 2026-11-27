@@ -1,0 +1,126 @@
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" id="username"><br/>
+	验证码:<input type ="text" id="verify"><br/>
+	<input type="button" value="清空姓名" onclick="clearName()">
+	<input type="button" value="清除数字字符" onclick="delDigit()">
+	<input type="button" value="生成验证码" onclick="createCode()"><br/>
+	<input type="radio" name="nationality" value="1" onclick="f1()">中国人 
+	<input type="radio" name="nationality" value="2" onclick="f2()">日本人<br/> 
+	爱好:<input type="checkbox" name="hobby" value="1">乒乓球<input type="checkbox" name="hobby" value="2">足球<br/>
+	<input type="submit" value="注册" onclick="reg(event)"><br/>
+	<input type="button" value="跳转" id="redirect" onclick="toBaidu()"><br/>
+	</form>
+	<script>
+	//1.
+	document.getElementById("username").placeholder="请输入姓名";
+	//2.
+	function clearName(){
+		document.getElementById("username").value="";
+	}
+	//3.
+	/*
+	function delDigit(){ 			
+		var username = document.getElementById("username").value;
+		var str ="";
+		for(var i =0;i<username.length;i++){
+			if(isNaN(username.charAt(i))){
+				str=str+username.charAt(i);
+			}
+		}
+		document.getElementById("username").value=str;
+	}
+	*/
+	/*
+	function delDigit(){ 			
+		var username = document.getElementById("username").value;
+		var str ="";
+		var arr = ["0","1","2","3","4","5","6","7","8","9"];
+		for(var i =0;i<username.length;i++){
+			if(!arr.includes(username.charAt(i))){
+				str=str+username.charAt(i);
+			}
+		}
+		document.getElementById("username").value=str;
+	}
+	*/
+	function delDigit(){ 			
+		var username = document.getElementById("username").value;
+		var str ="";
+		var arr = ["0","1","2","3","4","5","6","7","8","9"];
+		for(var i =0;i<username.length;i++){
+			if(arr.indexOf(username.charAt(i)) == -1){
+				str=str+username.charAt(i);
+			}
+		}
+		document.getElementById("username").value=str;
+	}
+	//4.
+	/*
+	function createCode(){
+		var verify = document.getElementById("verify");
+		var arr=[];
+		for(var i =0;i<6;i++){
+			var suijishu = Math.floor(Math.random()*10);
+			arr.push(suijishu);
+		}
+		var str = arr.join("");
+		document.getElementById("verify").value=str;
+	}
+	*/
+	function createCode(){
+		var verify = document.getElementById("verify");
+		var str ="";
+		for(var i =0;i<6;i++){
+			 str = str +Math.floor(Math.random()*10);
+		}
+		document.getElementById("verify").value=str;
+	}
+	
+	
+	//5. 6.
+	function f1(){
+		var hobbys = document.getElementsByName("hobby");
+		var redirect =document.getElementById("redirect");
+		redirect.style.display="block";
+		for(var i =0;i<hobbys.length;i++){
+			hobbys[i].checked=true;
+		}
+	}
+	function f2(){
+		var hobbys = document.getElementsByName("hobby");
+		var redirect =document.getElementById("redirect");
+		redirect.style.display="none";
+		for(var i =0;i<hobbys.length;i++){
+			hobbys[i].checked=false;
+		}
+	}
+	//7.
+	
+	function reg(event){
+		var username = document.getElementById("username").value;
+			if(username.length==4 || (username.length>=6 && username.length<=10)){
+				event .preventDefault();
+			}
+	}
+	//8.
+	/*
+	function toBaidu(){
+		var username = document.getElementById("username").value;
+		if(!username.includes("xx")){
+			document.getElementById("redirect").type="submit";
+			document.forms[0].action="http://www.baidu.com";
+		}
+	}
+	*/
+	function toBaidu(){
+		var username = document.getElementById("username").value;
+		if(username.indexOf("xx") ==-1){
+			window.location.href="http://www.baidu.com";
+		}
+	}
+
+	
+
+	</script>
+</html>

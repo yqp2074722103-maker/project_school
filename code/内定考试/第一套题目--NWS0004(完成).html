@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+	<form id="myForm" action="/userRegister.do" method="post">
+	姓名: <input type="text" id ="name" value="  sd  saa " placeholder="请输入姓名" size="15"  onchange="shanchu()" /><br/> 
+	国籍: <select id ="gj" onchange="gaibian()">
+			<option value ="1" selected>日本</option>
+			<option value ="2" >中国</option>
+		</select>
+	签证: <select id="qz"  onchange="jiunao()">
+			<option value="1">留学</option>
+			<option value="2">就労</option>
+			<option value="3">永住者</option>
+			<option value="4" selected>-</option>
+		</select><br/>
+	兴趣爱好: <input type="checkbox"  name="hobby" onchange="xingqu()" checked >足球
+			<input type="checkbox"  name="hobby" onchange="xingqu()" >篮球
+			<input type="checkbox"  name="hobby" onchange="xingqu()" >排球
+			<input type="checkbox"  name="hobby" onchange="xingqu()" >网球<br/>
+	<input type="button" id ="zhongguo" value="日本人登录" onclick="dianji()">
+	</form>
+</body>
+<script>
+	function shanchu(){
+		var name = document.getElementById("name");
+		name.value=name.value.trim();
+		var str = name.value;
+		var newstr="";
+		for(var i=0;i<str.length;i++){
+			if(str.charAt(i) ===" " && str.charAt(i-1)===" "){
+				continue;
+			}
+			newstr=newstr+str.charAt(i);
+		}
+		name.value=newstr;
+	}
+	
+	function gaibian(){
+		var gj = document.getElementById("gj");
+		var qz = document.getElementById("qz");
+		var zhongguo = document.getElementById("zhongguo");
+		if(gj.value=="1"){
+			qz.innerHTML ="<option value='4' selected>-</option>";
+			qz.disabled =true;
+			zhongguo.value="日本人登录";
+		}
+		if(gj.value=="2"){
+			qz.innerHTML ="<option value='1'>留学</option><option value='2'>就労</option><option value='3'>永住者</option>";
+			qz.disabled =false;
+			qz.value="1";
+			zhongguo.value="中国人登录";
+		}
+		jiunao();
+	}
+	
+	function jiunao(){
+		var qz = document.getElementById("qz");
+		var gj = document.getElementById("gj");
+		var hobby = document.getElementsByName("hobby");
+		
+		for(var i =0;i<hobby.length;i++){
+			hobby[i].checked=false;		
+		}
+		if(qz.value == "2" && gj.value=="2"){
+			hobby[0].checked =true;
+			hobby[1].checked =true;
+		}
+		if(gj.value=="2" &&(qz.value=="1" || 	qz.value =="3")){
+			hobby[3].checked =true;
+		}
+	}
+	
+	function xingqu(){
+		var hobby = document.getElementsByName("hobby");
+		var zhongguo = document.getElementById("zhongguo");
+		var count = 0;
+		for(var i = 0;i<hobby.length;i++){
+			if(hobby[i].checked==true){
+				count++;
+			}
+		}
+		if(count==4){
+			zhongguo.click();
+		}
+	}
+	
+	function dianji(){
+		var hobby = document.getElementsByName("hobby");
+		var zhongguo = document.getElementById("zhongguo");
+		var count = 0;
+		for(var i = 0;i<hobby.length;i++){
+			if(hobby[i].checked==true){
+				count++;
+			}
+		}
+		if(count >= 3){
+			for(var i=0;i<10;i++){
+				alert("我要提交了!");
+			}
+			document.getElementById("myForm").submit();
+		}else{
+			window.location.href="http://www.baidu.com";
+		}
+
+	}
+</script>
+</html>

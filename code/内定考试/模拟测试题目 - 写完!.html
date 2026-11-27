@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>内定测试模拟 - 购物车系统</title>
+    <style>
+        table { width: 600px; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        .total-panel { font-size: 16px; font-weight: bold; background: #eee; padding: 10px; width: 580px; }
+    </style>
+</head>
+<body>
+
+    <h2>我的购物车</h2>
+    <form id="cartForm" action="normal_checkout.action" method="get">
+        <table>
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAll" onclick="doSelectAll()"> 全选</th>
+                    <th>商品名称</th>
+                    <th>单价(元)</th>
+                    <th>数量</th>
+                    <th>小计(元)</th>
+                </tr>
+            </thead>
+            <tbody id="cartBody">
+                <tr>
+                    <td><input type="checkbox" name="itemCheck" onclick="doItemCheck()"></td>
+                    <td>高级机械键盘</td>
+                    <td class="price">300</td>
+                    <td><input type="text" value="1" style="width: 40px; text-align: center;" onchange="doQtyChange(this)"></td>
+                    <td class="subtotal">300</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="itemCheck" onclick="doItemCheck()"></td>
+                    <td>无线蓝牙鼠标</td>
+                    <td class="price">100</td>
+                    <td><input type="text" value="1" style="width: 40px; text-align: center;" onchange="doQtyChange(this)"></td>
+                    <td class="subtotal">100</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="itemCheck" onclick="doItemCheck()"></td>
+                    <td>超大游戏鼠标垫</td>
+                    <td class="price">50</td>
+                    <td><input type="text" value="1" style="width: 40px; text-align: center;" onchange="doQtyChange(this)"></td>
+                    <td class="subtotal">50</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total-panel">
+            已选商品数量: <span id="totalQty">0</span> 件 &nbsp;&nbsp;&nbsp;&nbsp;
+            应付总额: <span id="totalPrice" style="color: red;">0</span> 元
+        </div>
+        <br/>
+        <input type="submit" value="立即结算" id="submitBtn" disabled="true">
+    </form>
+
+    <script>
+        // ======= 请在这里开始编写你的 JavaScript 代码 =======
+        
+        // 1. 数量改变与合法性校验函数
+        
+	function doQtyChange(inputObj) {
+            // 提示：inputObj 是当前发生改变的那个输入框对象
+		var cartBody = document.getElementById("cartBody");
+		var trs = cartBody.getElementsByTagName("tr");
+		for(var i =0;i<trs.length;i++){
+			var value =trs[i].getElementsByTagName("input")[1].value;
+			if(isNaN(value)){
+				alert("请输入数字");
+				trs[i].getElementsByTagName("input")[1].value=1;
+				trs[i].getElementsByTagName("td")[4].innerHTML=Number(trs[i].getElementsByTagName("td")[2].innerHTML);
+			}else{
+				var innerHTML = trs[i].getElementsByTagName("td")[2].innerHTML;
+				innerHTML = Number(innerHTML);
+				trs[i].getElementsByTagName("td")[4].innerHTML=innerHTML*value;		
+			}
+		}
+		calculateCart();
+        }
+
+	/* 
+	function doQtyChange(inputObj) {
+            // 提示：inputObj 是当前发生改变的那个输入框对象
+		var value =inputObj.value;
+		if(isNaN(value)){
+			alert("请重新输入数字");
+		}else{
+		 	value = Number(value);	
+		}
+		var tr = inputObj.parentNode.parentNode;
+		var danjia = tr.getElementsByTagName("td")[2].innerHTML;
+		 tr.getElementsByTagName("td")[4].innerHTML = danjia*value;
+		calculateCart();
+        }
+	*/
+        // 2. 全选/反选主控函数
+        function doSelectAll() {
+		var selectAll = document.getElementById("selectAll");
+		var itemChecks = document.getElementsByName("itemCheck");
+		for(var i =0;i<itemChecks.length;i++){
+			if(selectAll.checked){
+				itemChecks[i].checked=true;
+			}else{
+				itemChecks[i].checked=false;
+			}
+		}
+		calculateCart();
+        }
+
+        // 3. 子复选框联动主复选框函数
+        function doItemCheck() {
+            	var selectAll = document.getElementById("selectAll");
+		var itemChecks = document.getElementsByName("itemCheck");
+		var count =0;
+		for(var i =0;i<itemChecks.length;i++){
+			if(itemChecks[i].checked){
+				count++;			
+			}			
+		}
+		if(count ==3){
+			selectAll.checked=true;
+		}else{
+			selectAll.checked=false;
+		}
+		calculateCart();
+        }
+
+       	// 4. 核心计算函数：统计选中的数量和总价，并控制提交按钮状态
+        function calculateCart() {
+            	var cartBody = document.getElementById("cartBody");
+		var trs = cartBody.getElementsByTagName("tr");
+		var itemCheck = document.getElementsByName("itemCheck");
+		var totalQty = document.getElementById("totalQty");
+		var totalPrice = document.getElementById("totalPrice");
+		var zongshuliang =0;
+		var zonge =0;
+		for(var i =0;i<trs.length;i++){
+				if(itemCheck[i].checked){
+					var innerHTML = trs[i].getElementsByTagName("input")[1].value;
+					innerHTML = Number(innerHTML);
+					zongshuliang = zongshuliang+innerHTML;
+					zonge = zonge+Number(trs[i].getElementsByTagName("td")[2].innerHTML)*innerHTML ;
+				}
+			
+		}
+		totalQty.innerHTML =zongshuliang;
+		totalPrice.innerHTML=zonge;
+        }
+
+        // ====================================================
+    </script>
+</body>
+</html>

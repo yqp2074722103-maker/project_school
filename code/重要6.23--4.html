@@ -1,0 +1,26 @@
+<html>
+<head>
+   <script>
+function aaa(){
+	var tables = document.getElementsByTagName("table");
+	alert(tables[0].innerHTML);
+	var trs = document.getElementsByTagName("tr");
+	alert(trs[0].innerHTML);
+	var tds = document.getElementsByTagName("td");
+	alert(tds[2].innerHTML);
+	var trs = document.getElementsByTagName("tr");
+	alert(trs[1].getElementsByTagName("td")[1].innerHTML);
+}
+  </script>
+</head>
+
+<body onload="aaa();">
+<form action="http://www.baidu.com" method="get">
+姓名:<input type="text" id="name" name="name"  value="99999"; aaa="2555" ><br/>
+</from>
+<table border="1" style="text-align:center;">
+	<tr><td colspan="2">小红</td></tr>
+	<tr><td>小明</td><td>小蓝</td></tr>
+</table>
+</body>
+</html>

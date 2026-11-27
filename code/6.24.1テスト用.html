@@ -1,0 +1,11 @@
+<html>
+<script>
+	var prices=[100,200,300,400,500];
+	var totalCost = 0;
+	for(var i =0; i<prices.length;i++){
+		totalCost=totalCost+prices[i];
+		console.log("第"+(i+1)+"次循环,总费用为:"+totalCost);
+		totalCost=totalCost*(i+1);
+	}
+</script>
+</html>

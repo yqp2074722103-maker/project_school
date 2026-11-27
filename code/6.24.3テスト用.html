@@ -1,0 +1,8 @@
+文本1:<input id="t1" type="text" onChange="f1()"><br/>
+文本2:<input id="t2" type ="text"><br/>
+<script>
+function f1(i){
+	var obj = document.getElementsById("t1");
+	document.getElementById("t2").value=obj.val;
+}
+</script>

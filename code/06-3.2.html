@@ -1,0 +1,54 @@
+<html>
+<body onload="tongji()">
+<input value="xz-11" name="n1"></input><br/> 
+<input value="yy-22" name="n1"></input><br/> 
+<input value="xx-33" name="n1"></input><br/> 
+<input value="xg-44" name="n2"></input><br/> 
+<input value="xz-55" name="n1"></input><br/> 
+<input value="az-66" name="n1"></input><br/> 
+<input value="xx-77" name="n1"></input><br/> 
+</body>
+<script>
+function  tongji(){
+	var ip =document.getElementsByName("n1");
+	var arr1=[];
+	var arr2=[];
+	var arr3=[];
+	var sum=0;
+	for(var i =0;i<ip.length;i++){
+		arr1.push(ip[i].value.substring(0,1));
+		arr2.push(ip[i].value.substring(1,2));
+		arr3.push(ip[i].value.substring(3,5));
+	}
+	for(var i =0;i<arr1.length;i++){
+		for(var j=0;j<arr2.length;j++){
+			if(arr1[i]==arr2[j]&&i==j){
+				sum=sum+parseInt(arr3[i]);
+			}
+		}
+	}
+	alert(sum);
+}
+</script>
+</html>
+
+/*
+function tongji(){
+    var ip = document.getElementsByName("n1");
+    var sum = 0;
+    
+    for(var i = 0; i < ip.length; i++){
+        var val = ip[i].value; // 获取当前值，例如 "xx-33"
+        var first = val.substring(0, 1);
+        var second = val.substring(1, 2);
+        var num = parseInt(val.substring(3, 5), 10); // 使用 parseInt 更安全
+        
+        // 直接判断当前项的前两个字符是否相同
+        if(first === second){
+            sum += num;
+        }
+    }
+    alert(sum);
+}
+
+*/

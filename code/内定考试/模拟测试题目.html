@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>内定测试模拟 - 购物车系统</title>
+    <style>
+        table { width: 600px; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        .total-panel { font-size: 16px; font-weight: bold; background: #eee; padding: 10px; width: 580px; }
+    </style>
+</head>
+<body>
+
+    <h2>我的购物车</h2>
+    <form id="cartForm" action="normal_checkout.action" method="get">
+        <table>
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAll" onclick="doSelectAll()"> 全选</th>
+                    <th>商品名称</th>
+                    <th>单价(元)</th>
+                    <th>数量</th>
+                    <th>小计(元)</th>
+                </tr>
+            </thead>
+            <tbody id="cartBody">
+                <tr>
+                    <td><input type="checkbox" name="itemCheck" onclick="doItemCheck()"></td>
+                    <td>高级机械键盘</td>
+                    <td class="price">300</td>
+                    <td><input type="text" value="1" style="width: 40px; text-align: center;" onchange="doQtyChange(this)"></td>
+                    <td class="subtotal">300</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="itemCheck" onclick="doItemCheck()"></td>
+                    <td>无线蓝牙鼠标</td>
+                    <td class="price">100</td>
+                    <td><input type="text" value="1" style="width: 40px; text-align: center;" onchange="doQtyChange(this)"></td>
+                    <td class="subtotal">100</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="itemCheck" onclick="doItemCheck()"></td>
+                    <td>超大游戏鼠标垫</td>
+                    <td class="price">50</td>
+                    <td><input type="text" value="1" style="width: 40px; text-align: center;" onchange="doQtyChange(this)"></td>
+                    <td class="subtotal">50</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total-panel">
+            已选商品数量: <span id="totalQty">0</span> 件 &nbsp;&nbsp;&nbsp;&nbsp;
+            应付总额: <span id="totalPrice" style="color: red;">0</span> 元
+        </div>
+        <br/>
+        <input type="submit" value="立即结算" id="submitBtn" disabled="true">
+    </form>
+
+    <script>
+        // ======= 请在这里开始编写你的 JavaScript 代码 =======
+        
+        // 1. 数量改变与合法性校验函数
+        function doQtyChange(inputObj) {
+            // 提示：inputObj 是当前发生改变的那个输入框对象
+        }
+
+        // 2. 全选/反选主控函数
+        function doSelectAll() {
+            
+        }
+
+        // 3. 子复选框联动主复选框函数
+        function doItemCheck() {
+            
+        }
+
+        // 4. 核心计算函数：统计选中的数量和总价，并控制提交按钮状态
+        function calculateCart() {
+            
+        }
+
+        // ====================================================
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<html>
+	<script>
+	var discounts = [10,15,20];
+	function applyDiscount(price,discount){
+		var discountedPrice = price-discount;
+		console.log("折扣后的价格为:"+discountedPrice);
+		return discountedPrice;
+	}
+	var price1 =applyDiscount(100,discounts[0]);
+	var price2 =applyDiscount(200,discounts[1]);
+	var price3 =applyDiscount(300,discounts[2]);
+	
+	var finalTotal = price1+price2+price3;
+	console.log("总价为"+finalTotal);
+	</script>
+</html>

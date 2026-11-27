@@ -1,0 +1,39 @@
+<html>
+<image src="1.png" id="pic" style="width:120px; height:120px"></image><br/>
+<input type="button" onclick="changeImage()" value="改变图片">
+<input type="button" onclick="hiddenImage()" value="隐藏图片">
+<input type="button" onclick="showImage()" value="显示图片">
+<input type="button" onclick="zoomInImage()" value="放大图片">
+<input type="button" onclick="zoomOutImage()" value="缩小图片">
+<script>
+	function changeImage(){
+		var arr=["1.png","2.png","3.png","4.png"];
+		var num = Math.floor(Math.random()*4);
+		document.getElementById("pic").src=arr[num];
+	}
+	function hiddenImage(){
+		document.getElementById("pic").style.display="none";
+	}
+	function showImage(){
+		document.getElementById("pic").style.display="block";
+	}
+	function zoomInImage(){
+		var width=document.getElementById("pic").style.width;
+		var height=document.getElementById("pic").style.height;
+		width = Number(width.replaceAll("px",""));
+		height = Number(height.replaceAll("px",""));
+		document.getElementById("pic").style.width=width*1.1+"px";
+		document.getElementById("pic").style.height=height*1.1+"px";
+
+	}
+	function zoomOutImage(){
+	var width=document.getElementById("pic").style.width;
+		var height=document.getElementById("pic").style.height;
+		width = Number(width.replaceAll("px",""));
+		height = Number(height.replaceAll("px",""));
+		document.getElementById("pic").style.width=width*0.9+"px";
+		document.getElementById("pic").style.height=height*0.9+"px";
+
+	}	
+</script>
+</html>

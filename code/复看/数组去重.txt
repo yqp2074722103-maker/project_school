@@ -1,0 +1,47 @@
+function unique(arr) {
+    var newArr = [];
+    
+    for (var i = 0; i < arr.length; i++) {
+        var isExist = false; // 假设新数组里没有这个元素
+        
+        // 检查新数组中是否已经有了当前的元素
+        for (var j = 0; j < newArr.length; j++) {
+            if (arr[i] === newArr[j]) {
+                isExist = true; // 找到了，标记为已存在
+                break; // 既然找到了，就没必要继续找了，跳出内层循环
+            }
+        }
+        
+        // 如果循环结束后，isExist 还是 false，说明新数组里确实没有它
+        if (isExist === false) {
+            newArr.push(arr[i]);
+        }
+    }
+    
+    return newArr;
+}
+
+var oldArr = [1, 2, 2, 3, 4, 4, 5];
+console.log(unique(oldArr)); // 输出: [1, 2, 3, 4, 5]
+
+
+
+/////////////////////
+
+
+
+
+
+function unique(arr) {
+    var newArr = [];
+    for (var i = 0; i < arr.length; i++) {
+        // 如果 newArr 不包含当前元素
+        if (!newArr.includes(arr[i])) {
+            newArr.push(arr[i]);
+        }
+    }
+    return newArr;
+}
+
+
+

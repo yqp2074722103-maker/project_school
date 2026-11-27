@@ -1,0 +1,57 @@
+<html>
+<image src="1.png" id="pic" style="width:120px; height:120px"></image><br/>
+<input type="button" onclick="changeImage()" value="改变图片">
+<input type="button" onclick="hiddenImage()" value="隐藏图片">
+<input type="button" onclick="showImage()" value="显示图片">
+<input type="button" onclick="zoomInImage()" value="放大图片">
+<input type="button" onclick="zoomOutImage()" value="缩小图片">
+<script>
+	var jilu ="1.png";
+	var kuan = 120;
+	var gao =120;
+	function getObjc(id){
+		return document.getElementById(id);
+	}
+
+	function changeImage(){
+		var goc = getObjc("pic");
+		var arr=[1,2,3,4]
+		var suijishu = Math.floor(Math.random()*4);
+		jilu = arr[suijishu]+".png";
+		goc.src=arr[suijishu]+".png";
+	}
+	
+	function hiddenImage(){
+		var goc = getObjc("pic");
+		goc.src="";
+		var ips = document.getElementsByTagName("input");
+		ips[3].disabled=true;
+		ips[4].disabled=true;
+	}
+	
+	function showImage(){
+		var goc = getObjc("pic");
+		goc.src=jilu;
+		var ips = document.getElementsByTagName("input");
+		ips[3].disabled=false;
+		ips[4].disabled=false;
+
+	}
+	
+	function zoomInImage(){
+		var goc = getObjc("pic");
+		kuan =kuan*1.1;
+		gao =gao*1.1;
+		goc.style.width=kuan+"px";
+		goc.style.height=gao+"px";
+	}	
+	
+	function zoomOutImage(){
+		var goc = getObjc("pic");
+		kuan =kuan*0.9;
+		gao =gao*0.9;
+		goc.style.width=kuan+"px";
+		goc.style.height=gao+"px";
+	}	
+</script>
+</html>

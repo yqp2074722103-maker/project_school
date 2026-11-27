@@ -1,0 +1,62 @@
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" value=" 678" id="username" onchange="f3()"><br/>
+	指令入力框:<input type="text" id="commandinput"><br/>
+	指令下拉框:<select id="commandSelect" onchange="f1()">
+		<option value="1">指令1</option>
+		<option value="2">指令2</option>
+		<option value="3">指令3</option>
+		<option value="4">指令4</option>
+		<option value="5">指令5</option>
+		<option value="6">指令6</option>
+		<option value="7" >-</option>
+	</select><br/>
+	全选/反选<input type="checkbox" id="selectAll" onchange="f2()"><br/>
+	爱好1:<input type="checkbox" name="hobby"/ onclick="f4()">
+	爱好2:<input type="checkbox" name="hobby"/ onclick="f4()">
+	爱好3:<input type="checkbox" name="hobby"/ onclick="f4()">
+	爱好4:<input type="checkbox" name="hobby"/ onclick="f4()"><br/>
+	<input type="submit" value="注册" id="reg" />
+	</form>
+	<script>
+		//要求选中指定下拉框,姓名也会跟着对应变
+		function f1(){
+			var commandSelect = document.getElementById("commandSelect");
+			var username = document.getElementById("username");
+			for(var i=0;i<commandSelect.options.length;i++){
+				if(commandSelect.options[i].selected){
+					username.value=commandSelect.options[i].innerHTML;
+				}
+			}
+		}
+		//要求选中全选爱好都会勾选,反选也成立,还要求当爱好1,2,3,4都被勾选的时候,全选框自动勾选
+		function f2(){
+			var selectAll = document.getElementById("selectAll");
+			var hobbys = document.getElementsByName("hobby");
+			for(var i=0;i<hobbys.length;i++){
+				if(selectAll.checked){
+					hobbys[i].checked=true;
+				}else{
+					hobbys[i].checked=false;
+				}
+			}
+		}
+		function f4(){
+			var selectAll = document.getElementById("selectAll");
+			var hobbys = document.getElementsByName("hobby");
+			var arr=[];
+			for(var i=0;i<hobbys.length;i++){
+				if(hobbys[i].checked){
+					arr.push(1);
+				}
+			}
+			if(arr.length==4){
+				selectAll.checked=true;
+			}else{
+				selectAll.checked=false;
+			}
+		}
+
+	</script>
+</html>
+

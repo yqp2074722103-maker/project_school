@@ -1,0 +1,44 @@
+<html>
+<head>
+   <script>
+function bbb(){
+	var trs = document.getElementsByTagName("tr");
+　　//alert(trs[0].parentNode.innerHTML);
+	//alert(trs[0].parentNode.innerText);
+
+	var aaa = document.getElementById("aaa");
+	//alert(aaa.parentNode.innerHTML);
+
+	var aaa = document.getElementById("aaa");
+	//alert(aaa.parentNode.children[3].getElementsByTagName("td")[1].innerHTML);
+
+	var aaa = document.getElementById("aaa");
+	//alert(aaa.parentNode.children[3].firstChild.innerHTML);
+
+	var aaa = document.getElementById("aaa");
+     //alert(aaa.parentNode.children[3].nextElementSibling.innerHTML);
+	//alert(aaa.parentNode.children[3].nextElementSibling.innerText);
+
+	var aaa = document.getElementById("aaa");
+	aaa.parentNode.children[3].nextElementSibling.innerHTML="<td>小小李</td>";
+	alert(aaa.parentNode.children[3].nextElementSibling.innerHTML);
+
+
+}
+  </script>
+</head> 
+ 
+<body onload="bbb();">
+<form action="http://www.baidu.com" method="get">
+<table border="1" style="text-align:center;">
+	<tr id="aaa"><td>小红</td></tr>
+	<tr><td>小明</td><td>小蓝</td></tr>
+	<tr><td>小张</td></tr>
+	<tr><td>小王</td><td>小花</td></tr>
+	<tr><td>小李</td></tr>
+	<tr><td>小徐</td></tr>
+	<tr><td>小东</td></tr>
+</table>
+</from>
+</body>
+</html>

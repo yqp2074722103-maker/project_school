@@ -1,0 +1,32 @@
+<html>
+<head>
+   <script>
+function aaa(){
+var sexs=document.getElementsByName("sex");
+for(var i =0; i<sexs.length;i++){
+	if(sexs[i].checked){
+	alert("性别:"+sexs[i].nextSibling.data.trim());
+	break;
+	}
+	if(sexs[i].checked){
+	alert("性别:"+sexs[i].nextSibling.data.trim());
+	break;
+	}
+    }
+}
+  </script>
+</head>
+ 
+<body onload="aaa();">
+<form action="http://www.baidu.com" method="get">
+姓名:
+<input type="text" id="name" name="name"  value="99999"; aaa="2555" ><br/>
+
+性别:<input type="radio" value="0"  name="sex" onchange="aaa();" > 男 
+<input type="radio" value="1" name="sex" onchange="aaa();" checked >女  
+<br/>
+
+<input type="submit" value="提交注冊">
+</from>
+</body>
+</html>

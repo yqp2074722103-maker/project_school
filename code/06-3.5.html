@@ -1,0 +1,21 @@
+<html>
+<p style="color:red; background-color:yellow;" id="p1">111</p><br/>
+<input type="button" onclick="getColor()" value="取得字体颜色" >
+<input type="button" onclick="setColor()" value="变更字体颜色" >
+<input type="button" onclick="getBackColor()" value="取得背景颜色" >
+<input type="button" onclick="setBackColor()" value="变更背景颜色" >
+<script>
+	function getColor(){
+		alert(document.getElementById("p1").style.color);
+	}
+	function setColor(){
+		document.getElementById("p1").style.color="blue";
+	}
+	function getBackColor(){
+		alert(document.getElementById("p1").style. backgroundColor);
+	}
+	function setBackColor(){
+		document.getElementById("p1").style.backgroundColor="red";
+	}
+</script>
+</html>

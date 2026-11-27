@@ -1,0 +1,16 @@
+ <html>
+<h1 id="header">原始标题</h1>
+<p>111</p><br/>
+<p>222</p><br/>
+<p>333</p>
+<script>
+	alert(document.querySelectorAll("p")[0].innerText);
+	alert(document.getElementsByTagName("p")[1].innerHTML);
+	document.getElementById("header").innerHTML="NetWisdom";
+	var ps = document.getElementsByTagName("p");
+	for(var i = 0; i<ps.length;i++){
+		ps[i].innerHTML="X"+ps[i].innerHTML;
+	}
+	ps[2].innerHTML="<input type='button' value='submit'>"
+</script>
+</html>

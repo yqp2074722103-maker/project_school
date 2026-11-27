@@ -1,0 +1,41 @@
+<html>
+	<input value="11" name="n1"></input><br/>
+	<input value="22" name="n1"></input><br/>
+	<input value="33" name="n1"></input><br/>
+	<input value="44" name="n1"></input><br/>
+	<input value="55" name="n1"></input><br/>
+	<input value="66" name="n1"></input><br/>
+	<input type="button" value="button1" onclick="f1()">
+	<input type="button" value="button2" onclick="f2()">
+	<input type="button" value="button3" onclick="f3()">
+	<script>
+	function f1(){
+		var ip = document.getElementsByName("n1");
+		for(var i = 0; i<ip.length; i++){
+			if(i%2!=0){
+				alert(ip[i].value);
+			}
+		}
+	}
+
+	function f2(){
+		var ip = document.getElementsByName("n1");
+		for(var i =0;i<ip.length;i++){
+			if(i%2==0){
+				ip[i].disabled=true;
+			}else{
+				ip[i].readOnly=true;
+			}
+		}
+	}
+	
+	function f3(){
+		var ip = document.getElementsByName("n1");
+		for(var i = 0;i<ip.length;i++){
+			ip[i].disabled=false;
+			ip[i].readOnly=false;
+		}		
+	}	
+
+	</script>
+</html>

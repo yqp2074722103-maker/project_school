@@ -1,0 +1,74 @@
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" value=" 678" id="username" onchange="f3()"><br/>
+	指令入力框:<input type="text" id="commandinput"><br/>
+	指令下拉框:<select id="commandSelect" onchange="f1()">
+		<option value="1">指令1</option>
+		<option value="2">指令2</option>
+		<option value="3">指令3</option>
+		<option value="4">指令4</option>
+		<option value="5">指令5</option>
+		<option value="6">指令6</option>
+		<option value="7" >-</option>
+	</select><br/>
+	全选/反选<input type="checkbox" id="selectAll" onchange="f2()"><br/>
+	爱好1:<input type="checkbox" name="hobby"/>
+	爱好2:<input type="checkbox" name="hobby"/>
+	爱好3:<input type="checkbox" name="hobby"/>
+	爱好4:<input type="checkbox" name="hobby"/><br/>
+	<input type="submit" value="注册" id="reg" />
+	</form>
+	<script>
+			document.getElementById("commandSelect").options[6].selected=true;
+		function f1(){
+			var select = document.getElementById("commandSelect");
+			var text = document.getElementById("username");
+			var submit = document.getElementById("reg");
+			if(select.value=="1"){
+				select.parentNode.action="use002.action";
+				select.parentNode.method="post";
+			}
+			if(select.value=="2"){
+				text.value=text.value.trim();
+			}
+			if(select.value=="3"){
+				submit.value="登录"
+			}
+			if(select.value=="4"){
+				submit.click();
+			}
+			if(select.value=="5"){
+				text.disabled=true;
+			}
+			if(select.value=="6"){
+				location.reload();
+			}
+		}
+		function f2(){
+			var selectall = document.getElementById("selectAll");
+			var hobbys = document.getElementsByName("hobby");
+			if(selectall.checked==true){
+				for(var i=0;i<hobbys.length;i++){
+					hobbys[i].checked=true;
+				}				
+			}else{
+				for(var i=0;i<hobbys.length;i++){
+					hobbys[i].checked=false;
+				}	
+			}
+		}
+		function f3(){
+			var text = document.getElementById("username").value.trim();
+			var duoxuan = document.getElementById("commandSelect");
+			for(var i = 0;i<duoxuan.options.length;i++){
+				if(text==duoxuan.options[i].innerHTML){
+					duoxuan.value=duoxuan.options[i].value;
+					//duoxuan.value=i+1;
+					//duoxuan.options[i].selected=true;
+					//duoxuan.children[i].selected=true;
+				}
+			}
+		}
+	</script>
+</html>
+

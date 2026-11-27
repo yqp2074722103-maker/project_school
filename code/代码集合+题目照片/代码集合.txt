@@ -1,0 +1,692 @@
+<html>
+<p style="color:red; background-color:yellow;" id="p1">111</p><br/>
+<input type="button" onclick="getColor()" value="取得字体颜色" >
+<input type="button" onclick="setColor()" value="变更字体颜色" >
+<input type="button" onclick="getBackColor()" value="取得背景颜色" >
+<input type="button" onclick="setBackColor()" value="变更背景颜色" >
+<script>
+	function getColor(){
+		alert(document.getElementById("p1").style.color);
+	}
+	function setColor(){
+		document.getElementById("p1").style.color="blue";
+	}
+	function getBackColor(){
+		alert(document.getElementById("p1").style. backgroundColor);
+	}
+	function setBackColor(){
+		document.getElementById("p1").style.backgroundColor="red";
+	}
+</script>
+</html>
+
+<html>
+	<input value="11" name="n1"></input><br/>
+	<input value="22" name="n1"></input><br/>
+	<input value="33" name="n1"></input><br/>
+	<input value="44" name="n1"></input><br/>
+	<input value="55" name="n1"></input><br/>
+	<input value="66" name="n1"></input><br/>
+	<input type="button" value="button1" onclick="f1()">
+	<input type="button" value="button2" onclick="f2()">
+	<input type="button" value="button3" onclick="f3()">
+	<script>
+	function f1(){
+		var ip = document.getElementsByName("n1");
+		for(var i = 0; i<ip.length; i++){
+			if(i%2!=0){
+				alert(ip[i].value);
+			}
+		}
+	}
+
+	function f2(){
+		var ip = document.getElementsByName("n1");
+		for(var i =0;i<ip.length;i++){
+			if(i%2==0){
+				ip[i].disabled=true;
+			}else{
+				ip[i].readOnly=true;
+			}
+		}
+	}
+	
+	function f3(){
+		var ip = document.getElementsByName("n1");
+		for(var i = 0;i<ip.length;i++){
+			ip[i].disabled=false;
+			ip[i].readOnly=false;
+		}		
+	}	
+
+	</script>
+</html>
+
+<html>
+<body onload="tongji()">
+<input value="xz-11" name="n1"></input><br/> 
+<input value="yy-22" name="n1"></input><br/> 
+<input value="xx-33" name="n1"></input><br/> 
+<input value="xg-44" name="n2"></input><br/> 
+<input value="xz-55" name="n1"></input><br/> 
+<input value="az-66" name="n1"></input><br/> 
+<input value="xx-77" name="n1"></input><br/> 
+</body>
+<script>
+function  tongji(){
+	var ip =document.getElementsByName("n1");
+	var arr1=[];
+	var arr2=[];
+	var arr3=[];
+	var sum=0;
+	for(var i =0;i<ip.length;i++){
+		arr1.push(ip[i].value.substring(0,1));
+		arr2.push(ip[i].value.substring(1,2));
+		arr3.push(ip[i].value.substring(3,5));
+	}
+	for(var i =0;i<arr1.length;i++){
+		for(var j=0;j<arr2.length;j++){
+			if(arr1[i]==arr2[j]&&i==j){
+				sum=sum+parseInt(arr3[i]);
+			}
+		}
+	}
+	alert(sum);
+}
+</script>
+</html>
+
+/*
+function tongji(){
+    var ip = document.getElementsByName("n1");
+    var sum = 0;
+    
+    for(var i = 0; i < ip.length; i++){
+        var val = ip[i].value; // 获取当前值，例如 "xx-33"
+        var first = val.substring(0, 1);
+        var second = val.substring(1, 2);
+        var num = parseInt(val.substring(3, 5), 10); // 使用 parseInt 更安全
+        
+        // 直接判断当前项的前两个字符是否相同
+        if(first === second){
+            sum += num;
+        }
+    }
+    alert(sum);
+}
+
+*/
+
+
+
+<html>
+<image src="1.png" id="pic" style="width:120px; height:120px"></image><br/>
+<input type="button" onclick="changeImage()" value="改变图片">
+<input type="button" onclick="hiddenImage()" value="隐藏图片">
+<input type="button" onclick="showImage()" value="显示图片">
+<input type="button" onclick="zoomInImage()" value="放大图片">
+<input type="button" onclick="zoomOutImage()" value="缩小图片">
+<script>
+	function changeImage(){
+		var pic=["1.png","2.png","3.png","4.png"];
+		var index = Math.floor(Math.random()*4);
+		document.getElementById("pic").src=pic[index];
+	}	
+	function hiddenImage(){
+		document.getElementById("pic").style.display="none";
+	}
+	function showImage(){
+		document.getElementById("pic").style.display="block";
+	}
+	function zoomInImage(){
+		var width = document.getElementById("pic").style.width;
+		width = width.replaceAll("px","");
+		width = parseInt(width);
+		document.getElementById("pic").style.width=width*1.1+"px";
+	
+		var height = document.getElementById("pic").style.height;
+		height = height.replaceAll("px","");
+		height = parseInt(height);
+		document.getElementById("pic").style.height=height*1.1+"px";
+	}
+	function zoomOutImage(){
+		var width = document.getElementById("pic").style.width;
+		width = width.replaceAll("px","");
+		width = parseInt(width);
+		document.getElementById("pic").style.width=width*0.9+"px";
+	
+		var height = document.getElementById("pic").style.height;
+		height = height.replaceAll("px","");
+		height = parseInt(height);
+		document.getElementById("pic").style.height=height*0.9+"px";	
+	}			
+</script>
+</html>
+
+
+<html>
+<image src="1.png" id="pic" style="width:120px; height:120px"></image><br/>
+<input type="button" onclick="changeImage()" value="改变图片">
+<input type="button" onclick="hiddenImage()" value="隐藏图片">
+<input type="button" onclick="showImage()" value="显示图片">
+<input type="button" onclick="zoomInImage()" value="放大图片">
+<input type="button" onclick="zoomOutImage()" value="缩小图片">
+<script>
+	var jilu ="1.png";
+	var kuan = 120;
+	var gao =120;
+	function getObjc(id){
+		return document.getElementById(id);
+	}
+
+	function changeImage(){
+		var goc = getObjc("pic");
+		var arr=[1,2,3,4]
+		var suijishu = Math.floor(Math.random()*4);
+		jilu = arr[suijishu]+".png";
+		goc.src=arr[suijishu]+".png";
+	}
+	
+	function hiddenImage(){
+		var goc = getObjc("pic");
+		goc.src="";
+		var ips = document.getElementsByTagName("input");
+		ips[3].disabled=true;
+		ips[4].disabled=true;
+	}
+	
+	function showImage(){
+		var goc = getObjc("pic");
+		goc.src=jilu;
+		var ips = document.getElementsByTagName("input");
+		ips[3].disabled=false;
+		ips[4].disabled=false;
+
+	}
+	
+	function zoomInImage(){
+		var goc = getObjc("pic");
+		kuan =kuan*1.1;
+		gao =gao*1.1;
+		goc.style.width=kuan+"px";
+		goc.style.height=gao+"px";
+	}	
+	
+	function zoomOutImage(){
+		var goc = getObjc("pic");
+		kuan =kuan*0.9;
+		gao =gao*0.9;
+		goc.style.width=kuan+"px";
+		goc.style.height=gao+"px";
+	}	
+</script>
+</html>
+
+ <html>
+<h1 id="header">原始标题</h1>
+<p>111</p><br/>
+<p>222</p><br/>
+<p>333</p>
+<script>
+	alert(document.querySelectorAll("p")[0].innerText);
+	alert(document.getElementsByTagName("p")[1].innerHTML);
+	document.getElementById("header").innerHTML="NetWisdom";
+	var ps = document.getElementsByTagName("p");
+	for(var i = 0; i<ps.length;i++){
+		ps[i].innerHTML="X"+ps[i].innerHTML;
+	}
+	ps[2].innerHTML="<input type='button' value='submit'>"
+</script>
+</html>
+
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" value=" 678" id="username" onchange="f3()"><br/>
+	指令入力框:<input type="text" id="commandinput"><br/>
+	指令下拉框:<select id="commandSelect" onchange="f1()">
+		<option value="1">指令1</option>
+		<option value="2">指令2</option>
+		<option value="3">指令3</option>
+		<option value="4">指令4</option>
+		<option value="5">指令5</option>
+		<option value="6">指令6</option>
+		<option value="7" >-</option>
+	</select><br/>
+	全选/反选<input type="checkbox" id="selectAll" onchange="f2()"><br/>
+	爱好1:<input type="checkbox" name="hobby"/>
+	爱好2:<input type="checkbox" name="hobby"/>
+	爱好3:<input type="checkbox" name="hobby"/>
+	爱好4:<input type="checkbox" name="hobby"/><br/>
+	<input type="submit" value="注册" id="reg" />
+	</form>
+	<script>
+			document.getElementById("commandSelect").options[6].selected=true;
+		function f1(){
+			var select = document.getElementById("commandSelect");
+			var text = document.getElementById("username");
+			var submit = document.getElementById("reg");
+			if(select.value=="1"){
+				select.parentNode.action="use002.action";
+				select.parentNode.method="post";
+			}
+			if(select.value=="2"){
+				text.value=text.value.trim();
+			}
+			if(select.value=="3"){
+				submit.value="登录"
+			}
+			if(select.value=="4"){
+				submit.click();
+			}
+			if(select.value=="5"){
+				text.disabled=true;
+			}
+			if(select.value=="6"){
+				location.reload();
+			}
+		}
+		function f2(){
+			var selectall = document.getElementById("selectAll");
+			var hobbys = document.getElementsByName("hobby");
+			if(selectall.checked==true){
+				for(var i=0;i<hobbys.length;i++){
+					hobbys[i].checked=true;
+				}				
+			}else{
+				for(var i=0;i<hobbys.length;i++){
+					hobbys[i].checked=false;
+				}	
+			}
+		}
+		function f3(){
+			var text = document.getElementById("username").value.trim();
+			var duoxuan = document.getElementById("commandSelect");
+			for(var i = 0;i<duoxuan.options.length;i++){
+				if(text==duoxuan.options[i].innerHTML){
+					duoxuan.value=duoxuan.options[i].value;
+					//duoxuan.value=i+1;
+					//duoxuan.options[i].selected=true;
+					//duoxuan.children[i].selected=true;
+				}
+			}
+		}
+	</script>
+</html>
+
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" value="  678" id="username" onchange="f3()"><br/>
+	指令入力框:<input type="text" id="commandinput"><br/>
+	指令下拉框:<select id="commandSelect" onchange="f1()">
+		<option value="1">指令1</option>
+		<option value="2">指令2</option>
+		<option value="3">指令3</option>
+		<option value="4">指令4</option>
+		<option value="5">指令5</option>
+		<option value="6">指令6</option>
+		<option value="7" >-</option>
+	</select><br/>
+	全选/反选<input type="checkbox" id="selectAll" onchange="f2()"><br/>
+	爱好1:<input type="checkbox" name="hobby"/>
+	爱好2:<input type="checkbox" name="hobby"/>
+	爱好3:<input type="checkbox" name="hobby"/>
+	爱好4:<input type="checkbox" name="hobby"/><br/>
+	<input type="submit" value="注册" id="reg" />
+	</form>
+	<script>
+		document.getElementById("commandSelect").value="7";
+		//document.getElementById("commandSelect").value=7;
+		function f1(){
+			var select = document.getElementById("commandSelect");
+			var username =  document.getElementById("username");
+			if(select.value=="1"){
+				document.forms[0].action="use002.action";
+				document.forms[0].method="post";
+			}
+			if(select.value=="2"){
+				username.value=username.value.trim();
+			}
+			if(select.value=="3"){
+				document.getElementById("reg").value="登录";
+			}
+			if(select.value=="4"){
+				document.getElementById("reg").click();
+			}
+			if(select.value=="5"){
+				username.disabled=true;
+			}
+			if(select.value=="6"){
+				window.location.reload();
+			}
+		}
+		function f2(){
+			var hobby = document.getElementsByName("hobby");
+			var selectAll = document.getElementById("selectAll");
+			for(var i = 0; i<hobby.length;i++){
+				if(selectAll.checked==true){
+					hobby[i].checked=true;
+				}else{
+					hobby[i].checked=false;
+				}			
+			}	
+		}
+		function f3(){
+			var username = document.getElementById("username").value.trim();	
+			var commandSelect = document.getElementById("commandSelect");
+			for(var i = 0;i<commandSelect.options.length;i++){
+				if(username != "-" && username==commandSelect.options[i].innerHTML){
+					//commandSelect.options[i].value=i+1;
+					commandSelect.value=commandSelect.options[i].value;
+				}
+			}
+			
+		}
+	</script>
+</html>
+
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" value=" 678" id="username" onchange="f3()"><br/>
+	指令入力框:<input type="text" id="commandinput"><br/>
+	指令下拉框:<select id="commandSelect" onchange="f1()">
+		<option value="1">指令1</option>
+		<option value="2">指令2</option>
+		<option value="3">指令3</option>
+		<option value="4">指令4</option>
+		<option value="5">指令5</option>
+		<option value="6">指令6</option>
+		<option value="7" >-</option>
+	</select><br/>
+	全选/反选<input type="checkbox" id="selectAll" onchange="f2()"><br/>
+	爱好1:<input type="checkbox" name="hobby"/ onclick="f4()">
+	爱好2:<input type="checkbox" name="hobby"/ onclick="f4()">
+	爱好3:<input type="checkbox" name="hobby"/ onclick="f4()">
+	爱好4:<input type="checkbox" name="hobby"/ onclick="f4()"><br/>
+	<input type="submit" value="注册" id="reg" />
+	</form>
+	<script>
+		//要求选中指定下拉框,姓名也会跟着对应变
+		function f1(){
+			var commandSelect = document.getElementById("commandSelect");
+			var username = document.getElementById("username");
+			for(var i=0;i<commandSelect.options.length;i++){
+				if(commandSelect.options[i].selected){
+					username.value=commandSelect.options[i].innerHTML;
+				}
+			}
+		}
+		//要求选中全选爱好都会勾选,反选也成立,还要求当爱好1,2,3,4都被勾选的时候,全选框自动勾选
+		function f2(){
+			var selectAll = document.getElementById("selectAll");
+			var hobbys = document.getElementsByName("hobby");
+			for(var i=0;i<hobbys.length;i++){
+				if(selectAll.checked){
+					hobbys[i].checked=true;
+				}else{
+					hobbys[i].checked=false;
+				}
+			}
+		}
+		function f4(){
+			var selectAll = document.getElementById("selectAll");
+			var hobbys = document.getElementsByName("hobby");
+			var arr=[];
+			for(var i=0;i<hobbys.length;i++){
+				if(hobbys[i].checked){
+					arr.push(1);
+				}
+			}
+			if(arr.length==4){
+				selectAll.checked=true;
+			}else{
+				selectAll.checked=false;
+			}
+		}
+
+	</script>
+</html>
+
+<html>
+	<form action="use001.action" method="get">
+	姓名:<input type="text" id="username"><br/>
+	验证码:<input type ="text" id="verify"><br/>
+	<input type="button" value="清空姓名" onclick="clearName()">
+	<input type="button" value="清除数字字符" onclick="delDigit()">
+	<input type="button" value="生成验证码" onclick="createCode()"><br/>
+	<input type="radio" name="nationality" value="1" onclick="f1()">中国人 
+	<input type="radio" name="nationality" value="2" onclick="f2()">日本人<br/> 
+	爱好:<input type="checkbox" name="hobby" value="1">乒乓球<input type="checkbox" name="hobby" value="2">足球<br/>
+	<input type="submit" value="注册" onclick="reg()"><br/>
+	<input type="button" value="跳转" id="redirect" onclick="toBaidu()"><br/>
+	</form>
+	<script>
+		//1.
+		document.getElementById("username").placeholder="[请输入姓名]";
+		//2.
+		function clearName(){
+			document.getElementById("username").value="";
+		}
+		//3.
+
+		/*
+		function delDigit(){
+			var str = document.getElementById("username").value+"";
+			var arr1=[];
+			var arr2=[];
+			for(var i =0;i<str.length;i++){
+				arr1.push(str.charAt(i));
+			}
+			for(var i =0;i<arr1.length;i++){
+				if(arr1[i]<'0' || arr1[i]>'9'){
+					arr2.push(arr1[i]);
+				}
+			}
+			var strarr2 =arr2.join("");
+			document.getElementById("username").value=strarr2;
+			alert(strarr2);
+		}
+		*/
+
+		function delDigit(){
+			var str = document.getElementById("username").value+"";
+			var string = document.getElementById("username");
+			var newstr="";
+			for(var i =0;i<str.length;i++){
+				if(str.charAt(i)<'0' || str.charAt(i)>'9'){
+					newstr=newstr+str.charAt(i);
+				}
+			}
+			alert(newstr);
+			document.getElementById("username").value = newstr;
+		}
+		//4.
+		function createCode(){
+			var verify = document.getElementById("verify");
+			var arr =[];
+			for(var i =0;i<6;i++){
+				arr[i] = Math.floor(Math.random()*10)+"";
+			}
+			verify.value = arr.join("");
+		}
+		//5.//6.
+		function f1(){
+			var hobbys = document.getElementsByName("hobby");
+			var nationalitys = document.getElementsByName("nationality");
+				for(var i =0;i<hobbys.length;i++){
+					hobbys[i].checked=true;
+				}
+			document.getElementById("redirect").style.display="block";		
+		}
+		function f2(){
+			var hobbys = document.getElementsByName("hobby");
+			var nationalitys = document.getElementsByName("nationality");
+				for(var i =0;i<hobbys.length;i++){
+					hobbys[i].checked=false;
+				}
+			document.getElementById("redirect").style.display = "none";
+		}
+		//7.
+		function reg(){
+			var username = document.getElementById("username");	
+			if(username.value.length==4 || (username.value.length>=6 && username.value.length <=10)){
+			document.getElementsByTagName("input")[9].type="button";
+			}else{
+		        document.getElementsByTagName("input")[9].type="submit";
+			}
+		}
+		//8.
+		function toBaidu(){
+			var username = document.getElementById("username");	
+			var redirect = document.getElementById("redirect");	
+			if(username.value.includes("xx")==false){
+				redirect.type="submit";
+				document.forms[0].action="http://www.baidu.com";
+			}
+		}
+
+		
+	</script>
+</html>
+
+<html>
+<head>
+   <script>
+function aaa(){
+var hobbys=document.getElementsByName("hobby");
+var str="我的爱好是:";
+for(var i =0; i<hobbys.length;i++){
+	if(hobbys[i].checked){
+		str = str+hobbys[i].nextSibling.data.trim()+",";
+	}
+    }
+	alert(str.substring(0,str.length-1));
+}
+
+
+  </script>
+</head>
+ 
+<body onload="aaa();">
+<form action="http://www.baidu.com" method="get">
+姓名:
+<input type="text" id="name" name="name"  value="99999"; aaa="2555" ><br/>
+
+性别:<input type="radio" value="0"  name="sex" onchange="aaa();" > 男 
+<input type="radio" value="1" name="sex" onchange="aaa();" checked >女  
+<br/>
+
+省份:<select>
+ 	<option value="0">四川省</option>
+    	<option value="1">广东省</option>
+	<option value="2">海南省</option>
+</select><br/>
+爱好:<input type="checkbox" value="0" name ="hobby" checked>篮球
+<input type="checkbox" value="1" name ="hobby" checked>足球
+<input type="checkbox" value="2" name ="hobby" checked>排球
+<input type="checkbox" value="3" name ="hobby">网球
+<br/>
+<input type="submit" value="提交注冊">
+</from>
+</body>
+</html>
+
+<html>
+<head>
+   <script>
+function aaa(){
+	var hobbys=document.getElementsByName("hobby");
+	var str="我的爱好是:";
+	for(var i =0; i<hobbys.length;i++){
+			if(hobbys[i].checked){
+			str= str+hobbys[i].nextSibling.data.trim()+",";
+		}
+	}
+	alert(str.substring(0,str.length-1));
+}
+  </script>
+
+</head>
+ 
+<body onload="aaa();">
+<form action="http://www.baidu.com" method="get">
+姓名:
+<input type="text" id="name" name="name"  value="99999"; aaa="2555" ><br/>
+
+性别:<input type="radio" value="0"  name="sex" onchange="aaa();" > 男 
+<input type="radio" value="1" name="sex" onchange="aaa();" checked >女  
+<br/>
+
+省份:<select>
+ 	<option value="0">四川省</option>
+    	<option value="1">广东省</option>
+	<option value="2">海南省</option>
+</select><br/>
+爱好:<input type="checkbox" value="0" name ="hobby" checked onchange="aaa()">篮球
+<input type="checkbox" value="1" name ="hobby" onchange="aaa()">足球
+<input type="checkbox" value="2" name ="hobby" checked onchange="aaa()">排球
+<input type="checkbox" value="3" name ="hobby" onchange="aaa()">网球
+<br/>
+<input type="submit" value="提交注冊">
+</from>
+</body>
+</html>
+
+<html>
+<head>
+   <script>
+function aaa(){
+var sexs=document.getElementsByName("sex");
+for(var i =0; i<sexs.length;i++){
+	if(sexs[i].checked){
+	alert("性别:"+sexs[i].nextSibling.data.trim());
+	break;
+	}
+	if(sexs[i].checked){
+	alert("性别:"+sexs[i].nextSibling.data.trim());
+	break;
+	}
+    }
+}
+  </script>
+</head>
+ 
+<body onload="aaa();">
+<form action="http://www.baidu.com" method="get">
+姓名:
+<input type="text" id="name" name="name"  value="99999"; aaa="2555" ><br/>
+
+性别:<input type="radio" value="0"  name="sex" onchange="aaa();" > 男 
+<input type="radio" value="1" name="sex" onchange="aaa();" checked >女  
+<br/>
+
+<input type="submit" value="提交注冊">
+</from>
+</body>
+</html>
+
+<html>
+<head>
+   <script>
+function aaa(){
+	var tables = document.getElementsByTagName("table");
+	alert(tables[0].innerHTML);
+	var trs = document.getElementsByTagName("tr");
+	alert(trs[0].innerHTML);
+	var tds = document.getElementsByTagName("td");
+	alert(tds[2].innerHTML);
+	var trs = document.getElementsByTagName("tr");
+	alert(trs[1].getElementsByTagName("td")[1].innerHTML);
+}
+  </script>
+</head>
+
+<body onload="aaa();">
+<form action="http://www.baidu.com" method="get">
+姓名:<input type="text" id="name" name="name"  value="99999"; aaa="2555" ><br/>
+</from>
+<table border="1" style="text-align:center;">
+	<tr><td colspan="2">小红</td></tr>
+	<tr><td>小明</td><td>小蓝</td></tr>
+</table>
+</body>
+</html>
