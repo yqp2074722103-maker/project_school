@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+	<h2>简易购物车</h2>
+	    <from>
+		<table border="1" style="width:100%">
+			<tr style="background-color:blu; text-align:left;">
+				<th>编号</th>
+				<th>名称</th>
+				<th>单价(元)</th>
+				<th>数量</th>
+				<th>总价</th>
+			</tr>
+			<tbody id="tbody">
+			<tr>
+				<td>A01</td>
+				<td>零食</td>
+				<td><input type="text" value="5" readOnly required id="d1">元</td>
+				<td><input type="text" required  id="s1">个</td>
+				<td><input type="text" required  id="z1">元</td>
+			</tr>
+			<tr>
+				<td>A02</td>
+				<td>玩具</td>
+				<td><input type="text" value="10" readOnly required  id="d2">元</td>
+				<td><input type="text" required  id="s2">个</td>
+				<td><input type="text" required  id="z2">元</td>
+			</tr>
+			<tr>
+				<td>A03</td>
+				<td>日用品</td>
+				<td><input type="text" value="20" readOnly required  id="d3">元</td>
+				<td><input type="text" required  id="s3">个</td>
+				<td><input type="text" required id="z3">元</td>
+			</tr>
+			<tr style="text-align:center;">
+				<td colspan="5">共<input type="text" id="quanbu">元</td>
+			</tr>
+			<tr style="text-align:center;">
+				<td colspan="5"><input type="button" value="计算金额" onclick="jisuan()"></td>
+			</tr>
+			<tr style="text-align:center;">
+				<td colspan="5">
+				请选择地址<select  id = "dz" onchange="xuanze()">
+					<option value="1">地址1</option>
+					<option value="2">地址2</option>
+					<option value="3" selected>-</option>
+				</select>
+				请选择配送方式<select id ="ps">
+					<option value="1" id ="men">门前取件</option>
+					<option value="2"  id ="xiao">小区门卫</option>
+					<option value="3"  id ="cai">菜鸟驿站</option>
+					<option value="4"  id ="qi">其他方法</option>
+					<option selected>-</option>
+				</select>&nbsp&nbsp&nbsp
+				请输入电话号码:<input type="text" id ="dianhua"> &nbsp&nbsp&nbsp
+				是否有会员:<input type="radio" name="aaa" checked onchange="bianji()">否<input type="radio"  name="aaa" onchange="bianji()">是
+				&nbsp&nbsp&nbsp<span>请输入会员号码:</span><input type="text" id="buke" disabled>		
+				</td>
+			</tr>
+			<tr style="text-align:center;">
+				<td colspan="5"><input type="button" value="提交" onclick="tijiao()"></td>
+			</tr>
+			</tbody>
+		</table>
+	</from>
+</body>
+<script>
+	//2
+	/*
+	function jisuan(){
+		var d1 = document.getElementById("d1");
+		var s1 = document.getElementById("s1");
+		var z1 = document.getElementById("z1");
+		var d2 = document.getElementById("d2");
+		var s2 = document.getElementById("s2");
+		var z3 = document.getElementById("z2");
+		var d3 = document.getElementById("d3");
+		var s3 = document.getElementById("s3");
+		var z3 = document.getElementById("z3");
+		var quanbu = document.getElementById("quanbu");
+
+
+		if( isNaN(s1.value) || s1.value<0 || s1.value==""){
+			s1.value =0;
+		}
+		if( isNaN(s2.value) || s2.value<0 || s2.value==""){
+			s2.value =0;
+		}
+		if( isNaN(s3.value) || s3.value<0 || s3.value==""){
+			s3.value =0;
+		}	
+		z1.value=Number(d1.value)*Number(s1.value);
+		z2.value=Number(d2.value)*Number(s2.value);
+		z3.value=Number(d3.value)*Number(s3.value);
+		quanbu.value=Number(z1.value)+Number(z2.value)+Number(z3.value);
+	}
+	*/
+	/*
+	function jisuan(){
+		var input = document.getElementsByTagName("input");
+		var quanbu = document.getElementById("quanbu");
+		var sum =0;
+		for(var i=0;i<input.length;i++){
+			if(i==1 || i==4 || i==7){
+				if(input[i].value=="" || input[i].value<0 || isNaN(input[i].value)){
+					input[i].value=0;
+				}
+			}
+			if(i==2 || i==5 || i==8){
+				input[i].value = Number(input[i-2].value)*Number(input[i-1].value);
+				sum =sum+Number(input[i].value);
+			}
+		}
+		quanbu.value=sum;
+	}
+	*/
+	function jisuan(){
+		var tr = document.getElementsByTagName("tr");
+		var quanbu = document.getElementById("quanbu");
+		var sum =0;	
+		for(var i=1;i<=3;i++){
+			if(tr[i].getElementsByTagName("input")[1].value=="" || tr[i].getElementsByTagName("input")[1].value<0 || isNaN(tr[i].getElementsByTagName("input")[1].value)){
+				tr[i].getElementsByTagName("input")[1].value=0;
+			}
+			tr[i].getElementsByTagName("input")[2].value=Number(tr[i].getElementsByTagName("input")[0].value)*Number(tr[i].getElementsByTagName("input")[1].value);
+			sum =sum+Number(tr[i].getElementsByTagName("input")[2].value);
+		}
+		quanbu.value=sum;
+	}
+	
+	function xuanze(){
+		//4.5.
+		var dz = document.getElementById("dz");
+		var ps = document.getElementById("ps");
+		if(dz.value=="1"){
+			ps.innerHTML='<option  id ="men">门前取件</option><option   id ="cai">菜鸟驿站</option><option   id ="qi">其他方法</option>';		
+		}else if(dz.value=="2"){
+			ps.innerHTML='<option  id ="xiao">小区门卫</option><option  id ="qi">其他方法</option>';
+		}
+	}
+
+	function bianji(){
+		//6.7.
+		var aaa = document.getElementsByName("aaa");
+		var buke = document.getElementById("buke");
+		for(var i =0;i<aaa.length;i++){
+			if(aaa[0].checked){
+				buke.disabled=true;
+			}else{
+				buke.disabled=false;
+			}
+		}
+	}
+
+function tijiao(){
+		//8.9.
+		var s1 = document.getElementById("s1");
+		var s2 = document.getElementById("s2");
+		var s3 = document.getElementById("s3");
+		var quanbu = document.getElementById("quanbu");
+		var dz = document.getElementById("dz");
+		var dianhua = document.getElementById("dianhua");
+		var ps = document.getElementById("ps");
+		var aaa = document.getElementsByName("aaa");
+
+		var arr =["请至少购买一件物品","请计算购买金额","请选择地址","请输入电话号码"];
+		var arr1 =[0,0,0,0];
+		var str ="このページの内容\n请执行以下操作:\n";
+
+	if((s1.value=="" && s2.value=="" && s3.value=="" )||(quanbu.value=="")||(dz.value=="3")||(dianhua.value==="")){
+		if(s1.value=="" && s2.value=="" && s3.value=="" ){
+			arr1[0]=1;
+		}
+		if(quanbu.value==""){
+			arr1[1]=1;
+		}
+		if(dz.value=="3"){
+			arr1[2]=1;
+		}
+		if(dianhua.value===""){
+			arr1[3]=1;
+		}
+		
+		var cishu =1;
+		for(var i=0;i<arr1.length;i++){
+			if(arr1[i]==1){
+				str = str+cishu+"."+arr[i]+"\n";
+				cishu++;
+			}
+		}
+		alert(str);
+	}else{
+		for(var i =0;i<aaa.length;i++){
+			if(aaa[0].checked){
+				var str ="このページの内容\n请确认以下信息:\n您购买了以下商品:\n1.编号A01商品"+s1.value+"个\n2.编号A02商品"+s2.value+"个\n3.编号A03商品"+s3.value+"个\n共计"+quanbu.value+"元\n您的地址是:"+dz.options[dz.value-1].innerHTML+"("+ps.value+"收件)\n您的电话号码是:"+dianhua.value+"\n是否持有会员:"+aaa[0].nextSibling.data.trim();
+			}else{
+				var str ="このページの内容\n请确认以下信息:\n您购买了以下商品:\n1.编号A01商品"+s1.value+"个\n2.编号A02商品"+s2.value+"个\n3.编号A03商品"+s3.value+"个\n共计"+quanbu.value+"元\n您的地址是:"+dz.options[dz.value-1].innerHTML+"("+ps.value+"收件)\n您的电话号码是:"+dianhua.value+"\n是否持有会员:"+aaa[1].nextSibling.data.trim();
+			}
+		}
+		alert(str);	
+	}
+}
+
+</script>
+</html>
